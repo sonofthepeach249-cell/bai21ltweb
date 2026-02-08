@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K8 - Tính chỉ số BMI và Phân loại</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .bmi-calculator {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 30px;
+        background: linear-gradient(135deg, #f6f9fc 0%, #e9eff5 100%);
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .input-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      @media (max-width: 600px) {
+        .input-group {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .input-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .input-container label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #4a5568;
+      }
+
+      .input-container input {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #cbd5e0;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        transition: border-color 0.3s;
+      }
+
+      .input-container input:focus {
+        outline: none;
+        border-color: #4b6cb7;
+      }
+
+      .unit {
+        color: #718096;
+        font-size: 0.9rem;
+        margin-top: 5px;
+      }
+
+      .calculate-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+        margin-bottom: 25px;
+      }
+
+      .calculate-btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .result-container {
+        text-align: center;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 25px;
+      }
+
+      .bmi-value {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: #4b6cb7;
+        margin: 15px 0;
+      }
+
+      .bmi-category {
+        font-size: 1.5rem;
+        font-weight: bold;
+        padding: 12px 25px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-bottom: 15px;
+        color: white;
+      }
+
+      .underweight {
+        background: #3182ce;
+      }
+
+      .normal {
+        background: #38a169;
+      }
+
+      .overweight {
+        background: #dd6b20;
+      }
+
+      .obese {
+        background: #e53e3e;
+      }
+
+      .bmi-explanation {
+        color: #718096;
+        line-height: 1.6;
+        margin-top: 15px;
+      }
+
+      .classification {
+        margin-top: 30px;
+        background: #f7fafc;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 4px solid #4b6cb7;
+      }
+
+      .classification-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .classification-item {
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .code-block {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        overflow-x: auto;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #7f8c8d;
+        border-top: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-weight"></i> K8: Tính chỉ số BMI và Phân loại</h1>
+        <p>
+          Công cụ tính chỉ số BMI (Body Mass Index) và phân loại tình trạng cân
+          nặng
+        </p>
+        <a href="index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+        >
+      </header>
+
+      <div class="content">
+        <h2>Máy tính chỉ số BMI</h2>
+        <p>
+          Chỉ số BMI (Body Mass Index) là thước đo quan trọng để đánh giá tình
+          trạng cân nặng của một người. Nhập thông tin của bạn bên dưới để tính
+          toán.
+        </p>
+
+        <div class="bmi-calculator">
+          <div class="input-group">
+            <div class="input-container">
+              <label for="weight">Cân nặng</label>
+              <input
+                type="number"
+                id="weight"
+                min="20"
+                max="300"
+                step="0.1"
+                placeholder="Ví dụ: 65"
+                value="65"
+              />
+              <div class="unit">Đơn vị: kilogram (kg)</div>
+            </div>
+
+            <div class="input-container">
+              <label for="height">Chiều cao</label>
+              <input
+                type="number"
+                id="height"
+                min="1.0"
+                max="2.5"
+                step="0.01"
+                placeholder="Ví dụ: 1.75"
+                value="1.75"
+              />
+              <div class="unit">Đơn vị: mét (m)</div>
+            </div>
+          </div>
+
+          <button id="calculateBtn" class="calculate-btn">
+            <i class="fas fa-calculator"></i> Tính chỉ số BMI
+          </button>
+
+          <div class="result-container">
+            <h3>Kết quả BMI của bạn</h3>
+            <div class="bmi-value" id="bmiValue">--</div>
+            <div class="bmi-category" id="bmiCategory">Chưa tính</div>
+            <div class="bmi-explanation" id="bmiExplanation">
+              Nhập cân nặng và chiều cao của bạn, sau đó nhấn nút "Tính chỉ số
+              BMI"
+            </div>
+          </div>
+
+          <div class="classification">
+            <h3>Phân loại chỉ số BMI theo WHO</h3>
+            <div class="classification-grid">
+              <div class="classification-item" style="background: #bee3f8">
+                Dưới 18.5<br /><strong>Thiếu cân</strong>
+              </div>
+              <div class="classification-item" style="background: #c6f6d5">
+                18.5 - 24.9<br /><strong>Bình thường</strong>
+              </div>
+              <div class="classification-item" style="background: #fed7d7">
+                25 - 29.9<br /><strong>Thừa cân</strong>
+              </div>
+              <div
+                class="classification-item"
+                style="background: #e53e3e; color: white"
+              >
+                Trên 30<br /><strong>Béo phì</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <h3 style="color: #e2e8f0; margin-bottom: 15px">
+            JavaScript tính BMI và phân loại
+          </h3>
+          <pre><code>// Lấy các phần tử DOM cần thiết
+const weightInput = document.getElementById('weight');
+const heightInput = document.getElementById('height');
+const calculateBtn = document.getElementById('calculateBtn');
+const bmiValueElement = document.getElementById('bmiValue');
+const bmiCategoryElement = document.getElementById('bmiCategory');
+const bmiExplanationElement = document.getElementById('bmiExplanation');
+
+// Thêm sự kiện click cho nút tính BMI
+calculateBtn.addEventListener('click', function() {
+    // Lấy giá trị từ input
+    const weight = parseFloat(weightInput.value);
+    const height = parseFloat(heightInput.value);
+    
+    // Kiểm tra đầu vào hợp lệ
+    if (!weight || !height || weight <= 0 || height <= 0) {
+        alert('Vui lòng nhập giá trị hợp lệ cho cân nặng và chiều cao!');
+        return;
+    }
+    
+    if (weight < 20 || weight > 300) {
+        alert('Cân nặng phải trong khoảng 20-300 kg!');
+        return;
+    }
+    
+    if (height < 1.0 || height > 2.5) {
+        alert('Chiều cao phải trong khoảng 1.0-2.5 m!');
+        return;
+    }
+    
+    // Tính chỉ số BMI: BMI = cân nặng (kg) / (chiều cao (m) * chiều cao (m))
+    const bmi = weight / (height * height);
+    const roundedBMI = bmi.toFixed(1);
+    
+    // Phân loại BMI
+    let category = '';
+    let categoryClass = '';
+    
+    if (bmi < 18.5) {
+        category = 'Thiếu cân';
+        categoryClass = 'underweight';
+    } else if (bmi >= 18.5 && bmi < 25) {
+        category = 'Bình thường';
+        categoryClass = 'normal';
+    } else if (bmi >= 25 && bmi < 30) {
+        category = 'Thừa cân';
+        categoryClass = 'overweight';
+    } else {
+        category = 'Béo phì';
+        categoryClass = 'obese';
+    }
+    
+    // Hiển thị kết quả
+    bmiValueElement.textContent = roundedBMI;
+    bmiCategoryElement.textContent = category;
+    bmiCategoryElement.className = `bmi-category ${categoryClass}`;
+    
+    // Tạo giải thích chi tiết
+    let explanation = `Với chiều cao ${height}m và cân nặng ${weight}kg, chỉ số BMI của bạn là ${roundedBMI}. `;
+    
+    if (category === 'Thiếu cân') {
+        explanation += 'Bạn đang ở mức thiếu cân. Cân nhắc tăng cường dinh dưỡng và tập luyện phù hợp.';
+    } else if (category === 'Bình thường') {
+        explanation += 'Bạn có cân nặng bình thường và khỏe mạnh. Hãy duy trì lối sống lành mạnh!';
+    } else if (category === 'Thừa cân') {
+        explanation += 'Bạn đang ở mức thừa cân. Cân nhắc điều chỉnh chế độ ăn và tăng cường vận động.';
+    } else {
+        explanation += 'Bạn đang ở mức béo phì. Nên tham khảo ý kiến bác sĩ để có kế hoạch giảm cân an toàn.';
+    }
+    
+    bmiExplanationElement.textContent = explanation;
+    
+    // Thêm hiệu ứng visual
+    bmiValueElement.style.transform = 'scale(1.1)';
+    setTimeout(() => {
+        bmiValueElement.style.transform = 'scale(1)';
+    }, 300);
+});
+
+// Tính BMI tự động khi người dùng nhấn Enter trong input
+weightInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') calculateBtn.click();
+});
+
+heightInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') calculateBtn.click();
+});</code></pre>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Bài tập K8 - Tính chỉ số BMI và Phân loại |
+          <a href="index.html" style="color: #4b6cb7">Quay lại Trang chủ</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Lấy các phần tử DOM cần thiết
+      const weightInput = document.getElementById("weight");
+      const heightInput = document.getElementById("height");
+      const calculateBtn = document.getElementById("calculateBtn");
+      const bmiValueElement = document.getElementById("bmiValue");
+      const bmiCategoryElement = document.getElementById("bmiCategory");
+      const bmiExplanationElement = document.getElementById("bmiExplanation");
+
+      // Thêm sự kiện click cho nút tính BMI
+      calculateBtn.addEventListener("click", function () {
+        // Lấy giá trị từ input
+        const weight = parseFloat(weightInput.value);
+        const height = parseFloat(heightInput.value);
+
+        // Kiểm tra đầu vào hợp lệ
+        if (!weight || !height || weight <= 0 || height <= 0) {
+          alert("Vui lòng nhập giá trị hợp lệ cho cân nặng và chiều cao!");
+          return;
+        }
+
+        if (weight < 20 || weight > 300) {
+          alert("Cân nặng phải trong khoảng 20-300 kg!");
+          return;
+        }
+
+        if (height < 1.0 || height > 2.5) {
+          alert("Chiều cao phải trong khoảng 1.0-2.5 m!");
+          return;
+        }
+
+        // Tính chỉ số BMI: BMI = cân nặng (kg) / (chiều cao (m) * chiều cao (m))
+        const bmi = weight / (height * height);
+        const roundedBMI = bmi.toFixed(1);
+
+        // Phân loại BMI
+        let category = "";
+        let categoryClass = "";
+
+        if (bmi < 18.5) {
+          category = "Thiếu cân";
+          categoryClass = "underweight";
+        } else if (bmi >= 18.5 && bmi < 25) {
+          category = "Bình thường";
+          categoryClass = "normal";
+        } else if (bmi >= 25 && bmi < 30) {
+          category = "Thừa cân";
+          categoryClass = "overweight";
+        } else {
+          category = "Béo phì";
+          categoryClass = "obese";
+        }
+
+        // Hiển thị kết quả
+        bmiValueElement.textContent = roundedBMI;
+        bmiCategoryElement.textContent = category;
+        bmiCategoryElement.className = `bmi-category ${categoryClass}`;
+
+        // Tạo giải thích chi tiết
+        let explanation = `Với chiều cao ${height}m và cân nặng ${weight}kg, chỉ số BMI của bạn là ${roundedBMI}. `;
+
+        if (category === "Thiếu cân") {
+          explanation +=
+            "Bạn đang ở mức thiếu cân. Cân nhắc tăng cường dinh dưỡng và tập luyện phù hợp.";
+        } else if (category === "Bình thường") {
+          explanation +=
+            "Bạn có cân nặng bình thường và khỏe mạnh. Hãy duy trì lối sống lành mạnh!";
+        } else if (category === "Thừa cân") {
+          explanation +=
+            "Bạn đang ở mức thừa cân. Cân nhắc điều chỉnh chế độ ăn và tăng cường vận động.";
+        } else {
+          explanation +=
+            "Bạn đang ở mức béo phì. Nên tham khảo ý kiến bác sĩ để có kế hoạch giảm cân an toàn.";
+        }
+
+        bmiExplanationElement.textContent = explanation;
+
+        // Thêm hiệu ứng visual
+        bmiValueElement.style.transform = "scale(1.1)";
+        setTimeout(() => {
+          bmiValueElement.style.transform = "scale(1)";
+        }, 300);
+      });
+
+      // Tính BMI tự động khi người dùng nhấn Enter trong input
+      weightInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") calculateBtn.click();
+      });
+
+      heightInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") calculateBtn.click();
+      });
+
+      // Tính toán mẫu khi trang tải
+      window.addEventListener("DOMContentLoaded", function () {
+        calculateBtn.click();
+      });
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </body>
+</html>

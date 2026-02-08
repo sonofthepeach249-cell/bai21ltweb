@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang Chủ - Bài Tập Lập Trình Web</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 30px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        color: #2c3e50;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .menu-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-header {
+        padding: 25px;
+        background: #4b6cb7;
+        color: white;
+        text-align: center;
+      }
+
+      .card-header h3 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .difficulty {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        margin-top: 8px;
+      }
+
+      .difficulty.tb {
+        background: #ffd166;
+        color: #8a6200;
+      }
+
+      .difficulty.k {
+        background: #ef476f;
+        color: white;
+      }
+
+      .card-content {
+        padding: 25px;
+      }
+
+      .card-content p {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #4b6cb7;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #3a5795;
+      }
+
+      .back-btn {
+        background: #7f8c8d;
+      }
+
+      .back-btn:hover {
+        background: #6c7b7d;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: #7f8c8d;
+        width: 100%;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.2rem;
+        }
+
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-laptop-code"></i> Bài Tập Lập Trình Web</h1>
+        <p>
+          Trang chủ tổng hợp các bài tập: TK4, TK5 (TB-Khó) và K3, K7, K8 (Khó)
+        </p>
+        <p style="margin-top: 10px; font-size: 1rem; color: #4b6cb7">
+          <i class="fas fa-info-circle"></i> Nhấn vào từng bài tập để xem chi
+          tiết và thực hành
+        </p>
+      </header>
+
+      <div class="menu-grid">
+        <!-- Bài TK4 -->
+        <a href="TK4.html" class="menu-card">
+          <div class="card-header">
+            <h3><i class="fas fa-folder"></i> TK4: Tab View</h3>
+            <span class="difficulty tb">TB-Khó</span>
+          </div>
+          <div class="card-content">
+            <p>
+              Tạo giao diện tab với 3 nút. Khi nhấp vào mỗi nút, chỉ hiển thị
+              nội dung tương ứng của tab đó.
+            </p>
+            <div class="btn">Xem bài tập</div>
+          </div>
+        </a>
+
+        <!-- Bài TK5 -->
+        <a href="TK5.html" class="menu-card">
+          <div class="card-header">
+            <h3><i class="fas fa-bars"></i> TK5: Accordion đơn giản</h3>
+            <span class="difficulty tb">TB-Khó</span>
+          </div>
+          <div class="card-content">
+            <p>
+              Tạo accordion với tiêu đề và nội dung ẩn. Nội dung sẽ trượt
+              xuống/lên khi nhấp vào tiêu đề.
+            </p>
+            <div class="btn">Xem bài tập</div>
+          </div>
+        </a>
+
+        <!-- Bài K3 -->
+        <a href="K3.html" class="menu-card">
+          <div class="card-header">
+            <h3><i class="fas fa-key"></i> K3: Kiểm tra mật khẩu</h3>
+            <span class="difficulty k">Khó</span>
+          </div>
+          <div class="card-content">
+            <p>
+              Kiểm tra xem hai trường mật khẩu (password và confirm password) có
+              khớp nhau hay không trước khi submit form.
+            </p>
+            <div class="btn">Xem bài tập</div>
+          </div>
+        </a>
+
+        <!-- Bài K7 -->
+        <a href="K7.html" class="menu-card">
+          <div class="card-header">
+            <h3><i class="fas fa-mountain"></i> K7: Parallax Scrolling</h3>
+            <span class="difficulty k">Khó</span>
+          </div>
+          <div class="card-content">
+            <p>
+              Tạo hiệu ứng thị sai (parallax) bằng JavaScript, thay đổi tốc độ
+              cuộn của ảnh nền so với nội dung.
+            </p>
+            <div class="btn">Xem bài tập</div>
+          </div>
+        </a>
+
+        <!-- Bài K8 -->
+        <a href="K8.html" class="menu-card">
+          <div class="card-header">
+            <h3><i class="fas fa-weight"></i> K8: Tính chỉ số BMI</h3>
+            <span class="difficulty k">Khó</span>
+          </div>
+          <div class="card-content">
+            <p>
+              Tạo công cụ tính chỉ số BMI (Body Mass Index) dựa trên chiều cao
+              và cân nặng, kèm phân loại kết quả.
+            </p>
+            <div class="btn">Xem bài tập</div>
+          </div>
+        </a>
+      </div>
+
+      <footer>
+        <p>Bài tập Lập trình Web - Triển khai trên GitHub Pages</p>
+        <p style="margin-top: 10px; font-size: 0.9rem">
+          Mỗi bài tập được thiết kế trong một trang HTML riêng biệt
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

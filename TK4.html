@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TK4 - Tab View</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .tab-container {
+        margin: 30px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .tab-buttons {
+        display: flex;
+        background: #f8f9fa;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 18px;
+        border: none;
+        background: #f1f1f1;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab-btn:hover {
+        background: #e9ecef;
+      }
+
+      .tab-btn.active {
+        background: white;
+        color: #4b6cb7;
+        border-bottom: 3px solid #4b6cb7;
+      }
+
+      .tab-content {
+        padding: 30px;
+        background: white;
+      }
+
+      .tab-pane {
+        display: none;
+      }
+
+      .tab-pane.active {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .code-block {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        overflow-x: auto;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #7f8c8d;
+        border-top: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-folder"></i> TK4: Tab View</h1>
+        <p>
+          Tạo giao diện tab với 3 nút - Chỉ hiển thị nội dung của tab được chọn
+        </p>
+        <a href="index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+        >
+      </header>
+
+      <div class="content">
+        <h2>Demo Tab View</h2>
+        <p>Nhấn vào các tab bên dưới để xem nội dung tương ứng:</p>
+
+        <div class="tab-container">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="tab1">HTML</button>
+            <button class="tab-btn" data-tab="tab2">CSS</button>
+            <button class="tab-btn" data-tab="tab3">JavaScript</button>
+          </div>
+
+          <div class="tab-content">
+            <div id="tab1" class="tab-pane active">
+              <h3>HTML (HyperText Markup Language)</h3>
+              <p>
+                HTML là ngôn ngữ đánh dấu tiêu chuẩn để tạo các trang web. Nó mô
+                tả cấu trúc của trang web bằng cách sử dụng các phần tử
+                (elements).
+              </p>
+              <ul style="margin-top: 15px; padding-left: 20px">
+                <li>Định nghĩa nội dung trang web</li>
+                <li>Sử dụng thẻ (tags) để đánh dấu các phần tử</li>
+                <li>Là khung xương của mọi trang web</li>
+              </ul>
+            </div>
+
+            <div id="tab2" class="tab-pane">
+              <h3>CSS (Cascading Style Sheets)</h3>
+              <p>
+                CSS là ngôn ngữ được sử dụng để mô tả cách trình bày các tài
+                liệu HTML. CSS mô tả cách các phần tử HTML sẽ được hiển thị trên
+                màn hình.
+              </p>
+              <ul style="margin-top: 15px; padding-left: 20px">
+                <li>Định nghĩa giao diện và bố cục</li>
+                <li>Kiểm soát màu sắc, phông chữ, khoảng cách</li>
+                <li>Tạo các trang web hấp dẫn về mặt hình ảnh</li>
+              </ul>
+            </div>
+
+            <div id="tab3" class="tab-pane">
+              <h3>JavaScript</h3>
+              <p>
+                JavaScript là ngôn ngữ lập trình phía client, được sử dụng để
+                tạo các trang web động và tương tác.
+              </p>
+              <ul style="margin-top: 15px; padding-left: 20px">
+                <li>Thêm tính tương tác cho trang web</li>
+                <li>Xử lý sự kiện người dùng</li>
+                <li>
+                  Có thể cập nhật nội dung động mà không cần tải lại trang
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <h3 style="color: #e2e8f0; margin-bottom: 15px">
+            JavaScript cho Tab View
+          </h3>
+          <pre><code>// Lấy tất cả các nút tab
+const tabButtons = document.querySelectorAll('.tab-btn');
+
+// Thêm sự kiện click cho mỗi nút tab
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        // Ẩn tất cả các tab pane
+        document.querySelectorAll('.tab-pane').forEach(pane => {
+            pane.classList.remove('active');
+        });
+        
+        // Xóa lớp active khỏi tất cả các nút
+        tabButtons.forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Hiển thị tab pane được chọn
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+        
+        // Đánh dấu nút đang active
+        button.classList.add('active');
+    });
+});</code></pre>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Bài tập TK4 - Tab View |
+          <a href="index.html" style="color: #4b6cb7">Quay lại Trang chủ</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // JavaScript cho Tab View
+      const tabButtons = document.querySelectorAll(".tab-btn");
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Ẩn tất cả các tab pane
+          document.querySelectorAll(".tab-pane").forEach((pane) => {
+            pane.classList.remove("active");
+          });
+
+          // Xóa lớp active khỏi tất cả các nút
+          tabButtons.forEach((btn) => {
+            btn.classList.remove("active");
+          });
+
+          // Hiển thị tab pane được chọn
+          const tabId = button.getAttribute("data-tab");
+          document.getElementById(tabId).classList.add("active");
+
+          // Đánh dấu nút đang active
+          button.classList.add("active");
+        });
+      });
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </body>
+</html>

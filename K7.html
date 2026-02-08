@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K7 - Hiệu ứng Parallax Scrolling</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .parallax-section {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 30px 0;
+      }
+
+      .parallax-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 150%;
+        background: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb")
+          center/cover no-repeat;
+        will-change: transform;
+      }
+
+      .parallax-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+        padding-top: 150px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+      }
+
+      .parallax-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .scroll-content {
+        margin-top: 30px;
+      }
+
+      .content-block {
+        padding: 25px;
+        background: white;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #4b6cb7;
+      }
+
+      .explanation {
+        background: #f0f4f8;
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 30px;
+        border-left: 4px solid #4b6cb7;
+      }
+
+      .code-block {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        overflow-x: auto;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #7f8c8d;
+        border-top: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-mountain"></i> K7: Hiệu ứng Parallax Scrolling</h1>
+        <p>
+          Tạo hiệu ứng thị sai bằng JavaScript - Hình nền di chuyển chậm hơn nội
+          dung
+        </p>
+        <a href="index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+        >
+      </header>
+
+      <div class="content">
+        <h2>Trải nghiệm Hiệu ứng Parallax</h2>
+        <p>
+          Cuộn xuống để thấy hình ảnh nền di chuyển với tốc độ khác so với nội
+          dung phía trước.
+        </p>
+
+        <div class="parallax-section">
+          <div class="parallax-bg" id="parallaxBg"></div>
+          <div class="parallax-content">
+            <h2>Khám phá Thế giới</h2>
+            <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem">
+              Hiệu ứng Parallax tạo cảm giác chiều sâu và chuyển động cho trang
+              web của bạn
+            </p>
+          </div>
+        </div>
+
+        <div class="scroll-content" id="scrollContent">
+          <!-- Nội dung sẽ được thêm bằng JavaScript -->
+        </div>
+
+        <div class="explanation">
+          <h3>Giải thích Hiệu ứng Parallax</h3>
+          <p>
+            Hiệu ứng Parallax là một kỹ thuật trong thiết kế web nơi hình nền di
+            chuyển chậm hơn so với nội dung phía trước khi cuộn trang. Điều này
+            tạo ra ảo giác về chiều sâu và sự chuyển động, làm cho trang web trở
+            nên sống động và hấp dẫn hơn.
+          </p>
+          <p style="margin-top: 10px">
+            Trong ví dụ này, chúng ta sử dụng JavaScript để lắng nghe sự kiện
+            cuộn trang, sau đó di chuyển hình nền với tốc độ bằng 0.5 lần tốc độ
+            cuộn. Kết quả là hình nền di chuyển chậm hơn, tạo ra hiệu ứng thị
+            sai.
+          </p>
+        </div>
+
+        <div class="code-block">
+          <h3 style="color: #e2e8f0; margin-bottom: 15px">
+            JavaScript tạo hiệu ứng Parallax
+          </h3>
+          <pre><code>// Thêm sự kiện cuộn cho cửa sổ
+window.addEventListener('scroll', function() {
+    // Lấy vị trí cuộn hiện tại
+    const scrolled = window.pageYOffset;
+    const parallaxElement = document.getElementById('parallaxBg');
+    
+    // Điều chỉnh hệ số parallax
+    // 0.5 có nghĩa là hình nền di chuyển với 50% tốc độ cuộn
+    const parallaxSpeed = 0.5;
+    const yPos = -(scrolled * parallaxSpeed);
+    
+    // Áp dụng hiệu ứng chuyển động cho hình nền
+    parallaxElement.style.transform = 'translate3d(0, ' + yPos + 'px, 0)';
+});
+
+// Tạo nội dung cuộn để demo
+function createScrollContent() {
+    const contentContainer = document.getElementById('scrollContent');
+    const topics = [
+        "HTML5 và Semantic Elements",
+        "CSS3 Flexbox và Grid",
+        "JavaScript ES6+ Features",
+        "Responsive Web Design",
+        "Web Performance Optimization",
+        "Accessibility Best Practices",
+        "Cross-browser Compatibility",
+        "Modern CSS Frameworks"
+    ];
+    
+    for (let i = 0; i < 12; i++) {
+        const contentBlock = document.createElement('div');
+        contentBlock.className = 'content-block';
+        contentBlock.innerHTML = `
+            <h3>Phần ${i+1}: ${topics[i % topics.length]}</h3>
+            <p>Đây là nội dung mẫu cho phần ${i+1}. Khi bạn cuộn xuống, hình nền phía trên sẽ di chuyển chậm hơn so với nội dung này, tạo ra hiệu ứng thị sai (parallax). Hiệu ứng này làm cho trang web trở nên sống động và thu hút hơn.</p>
+            <p style="margin-top: 10px; color: #4b6cb7; font-style: italic;">Cuộn tiếp để xem hiệu ứng rõ hơn...</p>
+        `;
+        contentContainer.appendChild(contentBlock);
+    }
+}
+
+// Gọi hàm khi trang tải xong
+document.addEventListener('DOMContentLoaded', createScrollContent);</code></pre>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Bài tập K7 - Hiệu ứng Parallax Scrolling |
+          <a href="index.html" style="color: #4b6cb7">Quay lại Trang chủ</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Thêm sự kiện cuộn cho cửa sổ
+      window.addEventListener("scroll", function () {
+        // Lấy vị trí cuộn hiện tại
+        const scrolled = window.pageYOffset;
+        const parallaxElement = document.getElementById("parallaxBg");
+
+        // Điều chỉnh hệ số parallax
+        // 0.5 có nghĩa là hình nền di chuyển với 50% tốc độ cuộn
+        const parallaxSpeed = 0.5;
+        const yPos = -(scrolled * parallaxSpeed);
+
+        // Áp dụng hiệu ứng chuyển động cho hình nền
+        parallaxElement.style.transform = "translate3d(0, " + yPos + "px, 0)";
+      });
+
+      // Tạo nội dung cuộn để demo
+      function createScrollContent() {
+        const contentContainer = document.getElementById("scrollContent");
+        const topics = [
+          "HTML5 và Semantic Elements",
+          "CSS3 Flexbox và Grid",
+          "JavaScript ES6+ Features",
+          "Responsive Web Design",
+          "Web Performance Optimization",
+          "Accessibility Best Practices",
+          "Cross-browser Compatibility",
+          "Modern CSS Frameworks",
+        ];
+
+        for (let i = 0; i < 12; i++) {
+          const contentBlock = document.createElement("div");
+          contentBlock.className = "content-block";
+          contentBlock.innerHTML = `
+                    <h3>Phần ${i + 1}: ${topics[i % topics.length]}</h3>
+                    <p>Đây là nội dung mẫu cho phần ${i + 1}. Khi bạn cuộn xuống, hình nền phía trên sẽ di chuyển chậm hơn so với nội dung này, tạo ra hiệu ứng thị sai (parallax). Hiệu ứng này làm cho trang web trở nên sống động và thu hút hơn.</p>
+                    <p style="margin-top: 10px; color: #4b6cb7; font-style: italic;">Cuộn tiếp để xem hiệu ứng rõ hơn...</p>
+                `;
+          contentContainer.appendChild(contentBlock);
+        }
+      }
+
+      // Gọi hàm khi trang tải xong
+      document.addEventListener("DOMContentLoaded", createScrollContent);
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TK5 - Accordion đơn giản</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f2f5;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      header {
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: white;
+        padding: 25px;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .accordion {
+        margin: 30px 0;
+      }
+
+      .accordion-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        overflow: hidden;
+      }
+
+      .accordion-header {
+        width: 100%;
+        padding: 20px;
+        background: #4b6cb7;
+        color: white;
+        border: none;
+        text-align: left;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s;
+      }
+
+      .accordion-header:hover {
+        background: #3a5795;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out;
+        background: #f8f9fa;
+      }
+
+      .accordion-content-inner {
+        padding: 20px;
+      }
+
+      .accordion-item.active .accordion-header {
+        background: #182848;
+      }
+
+      .code-block {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        overflow-x: auto;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #7f8c8d;
+        border-top: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-bars"></i> TK5: Accordion đơn giản</h1>
+        <p>Tạo accordion với hiệu ứng trượt lên/xuống khi nhấn vào tiêu đề</p>
+        <a href="index.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+        >
+      </header>
+
+      <div class="content">
+        <h2>Demo Accordion</h2>
+        <p>Nhấn vào các tiêu đề bên dưới để xem nội dung ẩn:</p>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Mục 1: HTML là gì?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                <p>
+                  HTML (HyperText Markup Language) là ngôn ngữ đánh dấu tiêu
+                  chuẩn để tạo các trang web. Nó mô tả cấu trúc của một trang
+                  web và bao gồm một loạt các phần tử.
+                </p>
+                <p>
+                  Các phần tử HTML cho trình duyệt biết cách hiển thị nội dung.
+                  HTML là khung xương của mọi trang web hiện đại.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Mục 2: CSS là gì?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                <p>
+                  CSS (Cascading Style Sheets) là ngôn ngữ được sử dụng để mô tả
+                  cách trình bày các tài liệu HTML. CSS mô tả cách các phần tử
+                  HTML sẽ được hiển thị trên màn hình.
+                </p>
+                <p>
+                  Với CSS, bạn có thể kiểm soát màu sắc, phông chữ, khoảng cách
+                  giữa các phần tử, bố cục và nhiều hiệu ứng trình bày khác.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Mục 3: JavaScript là gì?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                <p>
+                  JavaScript là ngôn ngữ lập trình phía client, được sử dụng để
+                  tạo các trang web động và tương tác.
+                </p>
+                <p>
+                  JavaScript có thể cập nhật và thay đổi cả HTML và CSS, cũng
+                  như tính toán, thao tác và xác thực dữ liệu. Nó là một trong
+                  ba công nghệ cốt lõi của phát triển web.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <h3 style="color: #e2e8f0; margin-bottom: 15px">
+            JavaScript cho Accordion
+          </h3>
+          <pre><code>// Lấy tất cả các tiêu đề accordion
+const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+// Thêm sự kiện click cho mỗi tiêu đề
+accordionHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+        const accordionItem = header.parentElement;
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('i');
+        
+        // Đóng tất cả các accordion khác
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            if (item !== accordionItem && item.classList.contains('active')) {
+                item.classList.remove('active');
+                item.querySelector('.accordion-content').style.maxHeight = null;
+                item.querySelector('i').classList.remove('fa-chevron-up');
+                item.querySelector('i').classList.add('fa-chevron-down');
+            }
+        });
+        
+        // Mở/đóng accordion hiện tại
+        if (accordionItem.classList.contains('active')) {
+            accordionItem.classList.remove('active');
+            content.style.maxHeight = null;
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+        } else {
+            accordionItem.classList.add('active');
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+        }
+    });
+});</code></pre>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Bài tập TK5 - Accordion đơn giản |
+          <a href="index.html" style="color: #4b6cb7">Quay lại Trang chủ</a>
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // JavaScript cho Accordion
+      const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+      accordionHeaders.forEach((header) => {
+        header.addEventListener("click", () => {
+          const accordionItem = header.parentElement;
+          const content = header.nextElementSibling;
+          const icon = header.querySelector("i");
+
+          // Đóng tất cả các accordion khác
+          document.querySelectorAll(".accordion-item").forEach((item) => {
+            if (item !== accordionItem && item.classList.contains("active")) {
+              item.classList.remove("active");
+              item.querySelector(".accordion-content").style.maxHeight = null;
+              item.querySelector("i").classList.remove("fa-chevron-up");
+              item.querySelector("i").classList.add("fa-chevron-down");
+            }
+          });
+
+          // Mở/đóng accordion hiện tại
+          if (accordionItem.classList.contains("active")) {
+            accordionItem.classList.remove("active");
+            content.style.maxHeight = null;
+            icon.classList.remove("fa-chevron-up");
+            icon.classList.add("fa-chevron-down");
+          } else {
+            accordionItem.classList.add("active");
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.classList.remove("fa-chevron-down");
+            icon.classList.add("fa-chevron-up");
+          }
+        });
+      });
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </body>
+</html>
